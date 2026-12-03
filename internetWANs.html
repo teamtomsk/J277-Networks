@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Internet &amp; WANs · Year 10 Network Lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#183144;font:17px/1.55 system-ui,sans-serif}header{background:#183144;color:white;padding:20px max(18px,calc((100vw - 1080px)/2))}header strong{font-size:1.55rem;color:#dcfa98}nav,.controls{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}button,select,input,textarea{font:inherit;padding:9px 13px;border:1px solid #a7bac7;border-radius:8px;background:white;color:#183144}button,summary{cursor:pointer}button:hover{background:#e8f3fb}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cf7300;outline-offset:3px}nav button{background:#29485d;color:white}nav [aria-current=step]{background:#dcfa98;color:#183144}.primary{background:#155fba;color:white}main{max-width:1116px;margin:auto;padding:25px 18px 55px}h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15}h2{font-size:1.22rem}h3{font-size:1.05rem}.card{background:white;border:1px solid #d1dfe6;border-radius:16px;padding:22px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.feedback{padding:14px;background:#e5f1f5;border-left:4px solid #167776;min-height:54px;border-radius:5px}.muted{color:#4d6576;font-size:.9rem}label{display:block}textarea{width:100%;min-height:100px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#183144;color:#eff7fc;padding:16px;border-radius:8px}.route{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.node{border:2px solid #a7bac7;border-radius:10px;padding:12px;flex:1 1 130px;background:#f1f6f8}.node.active{background:#dcfa98;border-color:#316b36}.map{width:100%;height:auto;background:#f8fbfc;border-radius:12px}.packet{display:inline-block;margin:5px;padding:10px;background:#ecf4fe;border:1px solid #4c7b9e;border-radius:9px}details{margin:14px 0}summary{font-weight:650}.skip{position:absolute;top:-100px;background:white;padding:12px}.skip:focus{top:0}section[hidden]{display:none}footer{max-width:1080px;margin:auto;padding:20px;color:#4d6576;font-size:.9rem}#printSheet{display:none}.answer{border-bottom:1px solid #d1dfe6;padding:15px 0}@media(max-width:680px){.grid{grid-template-columns:1fr}.card{padding:16px}nav button{font-size:.9rem}}@media print{header,footer,.skip,main>.lesson,main>.lesson[hidden]{display:none!important}#printSheet{display:block}#printSheet p{white-space:pre-wrap;overflow-wrap:anywhere}h3{break-after:avoid}body{background:white}main{padding:0}}
+</style></head><body>
+<a class="skip" href="#main">Skip to lesson</a><header><strong>Internet &amp; WANs</strong><div>Year 10 · Networks, Connections and Protocols · Lessons 1 &amp; 2</div><nav aria-label="Lesson activities"></nav></header><main id="main">
+<section class="lesson"><h1>How does your work reach another school?</h1><p>Two schools want to share their concert website. Start with the networks inside each school, then connect them across the country.</p>
+<div class="card"><div class="route"><div class="node">School A<br><strong>One local network</strong><br>Computers and a printer</div><div class="node">Provider connections<br><strong>Link distant networks</strong><br>Routers forward the data</div><div class="node">School B<br><strong>Another local network</strong><br>Computers and a printer</div></div><p>A <strong>LAN</strong> covers a small geographical area, such as a school site. A <strong>WAN</strong> covers a large geographical area and often connects LANs using telecommunications providers.</p><p>The <strong>Internet</strong> is a worldwide collection of interconnected networks. The <strong>World Wide Web</strong> is a system of linked pages and resources accessed through the Internet.</p></div>
+<div class="card"><h2>Choose the best description</h2><div id="sort"></div></div><button data-go="1" class="primary">Follow a web request</button></section>
+<section class="lesson" hidden><h1>Find the website, then request the page.</h1><p>Your browser needs an IP address to reach the concert web server. Choose a fictional website and follow the request one step at a time.</p><div class="card"><label>Website<select id="website"><option value="concert">concert.example</option><option value="library">library.example</option></select></label><div class="route" id="journeyNodes"></div><p id="journeyText" class="feedback" role="status"></p><div class="controls"><button id="journeyNext" class="primary">Next step</button><button id="journeyReset">Restart journey</button></div><pre id="lookup"></pre><p class="muted">These names and addresses are demonstration values. The activity makes no real network requests.</p></div><details><summary>What if the DNS server does not know?</summary><p>DNS servers work together. A resolver can ask other DNS servers to find the address and can cache the result for a time. A cached answer can avoid repeating the lookup.</p></details><button data-go="2">Explore addresses</button></section>
+<section class="lesson" hidden><h1>Two addresses, different jobs.</h1><p>A <strong>network interface controller/card (NIC)</strong> lets a device connect to a network. The interface has a MAC address. An IP address helps identify its connection to a network and lets routers direct packets towards it.</p><div class="grid"><div class="card"><h2>Move the laptop</h2><label>Network<select id="location"><option>School</option><option>Home</option></select></label><pre id="addresses"></pre><p id="addressNote" class="feedback" role="status"></p><p class="muted">This example uses the same Wi-Fi interface and a fixed MAC address. Modern devices may use a different MAC address for privacy.</p></div><div class="card"><h2>Recognise the format</h2><p><strong>IPv4</strong> has four decimal numbers from 0 to 255, separated by dots. <strong>IPv6</strong> uses 128 bits and is written using hexadecimal groups separated by colons.</p><p>A typical <strong>MAC address</strong> has six pairs of hexadecimal digits. It identifies an interface for communication on the local network.</p><div id="addressQuiz"></div></div></div><button data-go="3">Deliver the packets</button></section>
+<section class="lesson" hidden><h1>Get the whole message through.</h1><p>A message can be split into packets. Routers forward packets between networks using destination IP addresses. In this simplified TCP example, the receiver puts numbered pieces in order and missing data is sent again.</p><div class="card"><p><strong>Message to deliver</strong> — MEET AT NOON</p><label><input id="broken" type="checkbox"> Close the upper route before sending the next packet</label><canvas class="map" id="network" width="800" height="250" aria-label="Sender connects to receiver through an upper or lower router route"></canvas><div class="controls"><button id="send" class="primary">Send next packet</button><button id="retry" disabled>Resend missing packet</button><button id="packetReset">Start again</button></div><p id="packetInfo" class="feedback" role="status"></p><h2>Received pieces</h2><div id="received"></div><h2>Reassembled message</h2><pre id="assembled"></pre><p class="muted">Packets deliberately arrive out of order here. Packet 2 is lost on its first attempt so you can investigate recovery. Real packet sizes and routes vary.</p></div><button data-go="4">Check &amp; save</button></section>
+<section class="lesson" hidden><h1>Explain the journey.</h1><p>Answer in your own words. Model answers are available when you want to check. Save a PDF to submit through your Google Classroom assignment.</p><div class="card"><label>Your name (optional)<input id="student" maxlength="80"></label><div id="written"></div><button id="print" class="primary">Print / save answers as PDF</button><p id="saveStatus" role="status"></p><p class="muted">On Windows, choose Save as PDF or Microsoft Print to PDF. The printout includes your written answers. Your browser saves these answers locally on this device.</p></div></section>
+<section id="printSheet"><h1>Internet &amp; WANs · My answers</h1><div id="evidence"></div></section>
+</main><footer>Original classroom activity based on the supplied Internet &amp; WANs lesson and <a href="https://www.ocr.org.uk/images/558027-specification-gcse-computer-science-j277.pdf">OCR J277 sections 1.3.1 and 1.3.2</a>.</footer>
+<script>
+const by = name => document.getElementById(name);
+function make(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+const lessons = Array.from(document.querySelectorAll('.lesson'));
+function show(index) {
+  lessons.forEach((section, i) => section.hidden = i !== index);
+  Array.from(document.querySelector('nav').children).forEach((button, i) => button.setAttribute('aria-current', i === index ? 'step' : 'false'));
+  window.scrollTo(0, 0);
+}
+['Networks & web', 'Website journey', 'Addresses', 'Packet delivery', 'Check & save'].forEach((label, index) => {
+  const button = make('button', label);
+  button.onclick = () => show(index);
+  document.querySelector('nav').append(button);
+});
+document.querySelectorAll('[data-go]').forEach(button => button.onclick = () => show(Number(button.dataset.go)));
+function choice(host, prompt, options, correct, explanation) {
+  const block = make('div', '');
+  block.className = 'answer';
+  block.append(make('h3', prompt));
+  const controls = make('div', '');
+  controls.className = 'controls';
+  const feedback = make('p', '');
+  feedback.setAttribute('role', 'status');
+  options.forEach((label, index) => {
+    const button = make('button', label);
+    button.onclick = () => {
+      feedback.textContent = (index === correct ? 'Correct. ' : 'Try again. ') + explanation;
+    };
+    controls.append(button);
+  });
+  block.append(controls, feedback);
+  by(host).append(block);
+}
+choice('sort', 'Computers share a printer on one school site.', ['LAN', 'WAN'], 0, 'A LAN covers a small geographical area.');
+choice('sort', 'A school trust connects its sites in three different cities.', ['LAN', 'WAN'], 1, 'The connection between the distant sites forms a WAN.');
+choice('sort', 'Which term means linked pages opened in a browser?', ['Internet', 'World Wide Web'], 1, 'The web is one service using the Internet. Email and online games can also use the Internet.');
+
+const sites = {
+  concert: { name: 'concert.example', ip: '192.0.2.40', page: 'School concert — Friday at 6 pm' },
+  library: { name: 'library.example', ip: '192.0.2.80', page: 'Library — new books this week' }
+};
+let journey = 0;
+function renderJourney() {
+  const site = sites[by('website').value];
+  const messages = [
+    'You enter https://' + site.name + ' in the browser. Predict what information it needs next.',
+    'The device asks a DNS resolver for the IP address associated with ' + site.name + '.',
+    'DNS returns ' + site.ip + '. The browser now knows an address for the server.',
+    'The browser connects to that address and requests the page using HTTPS. Routers forward traffic between networks.',
+    'The web server sends the requested page data back. A web server stores and serves website resources — this is web hosting.',
+    'The browser uses the received data to display the page. ' + site.page + '.'
+  ];
+  const active = [0, 1, 1, 2, 2, 0][journey];
+  by('journeyNodes').replaceChildren();
+  ['Your browser', 'DNS service', 'Web server'].forEach((name, i) => {
+    const node = make('div', name);
+    node.className = 'node' + (i === active ? ' active' : '');
+    by('journeyNodes').append(node);
+  });
+  by('journeyText').textContent = 'Step ' + (journey + 1) + ' of 6. ' + messages[journey];
+  by('lookup').textContent = journey < 2 ? 'Address lookup pending' : site.name + ' → ' + site.ip;
+  by('journeyNext').disabled = journey === 5;
+}
+by('journeyNext').onclick = () => { journey = Math.min(5, journey + 1); renderJourney(); };
+function resetJourney() { journey = 0; renderJourney(); }
+by('journeyReset').onclick = resetJourney;
+by('website').onchange = resetJourney;
+function address() {
+  const school = by('location').value === 'School';
+  by('addresses').textContent = 'Laptop Wi-Fi interface\nIPv4: ' + (school ? '10.0.0.23' : '192.168.1.7') + '\nMAC: 02:1A:2B:3C:4D:5E';
+  by('addressNote').textContent = school ? 'The school network assigns this laptop an IP address for use there.' : 'The home network assigns a new IP address. The same interface keeps its MAC address in this example.';
+}
+by('location').onchange = address;
+choice('addressQuiz', '2001:db8:0000:0000:0000:0000:0000:0023', ['IPv4', 'IPv6', 'MAC'], 1, 'Eight hexadecimal groups show the full form of this IPv6 example.');
+choice('addressQuiz', '02:1A:2B:3C:4D:5E', ['IPv4', 'IPv6', 'MAC'], 2, 'Six pairs of hexadecimal digits are a typical MAC format.');
+choice('addressQuiz', 'Could 192.0.2.300 be an IPv4 address?', ['Yes', 'No'], 1, 'Each of its four numbers must be between 0 and 255.');
+
+const packets = [
+  { number: 1, data: 'MEET ' }, { number: 2, data: 'AT ' }, { number: 3, data: 'NOON' }
+];
+const order = [2, 0, 1];
+let sent = 0;
+let received = [];
+let lastRoute = '';
+function packetMessage() {
+  return received.length === 3
+    ? received.slice().sort((a,b) => a.number - b.number).map(packet => packet.data).join('')
+    : 'Waiting for every piece. Missing: ' + packets.filter(packet => !received.some(item => item.number === packet.number)).map(packet => packet.number).join(', ');
+}
+function drawNetwork() {
+  const ctx = by('network').getContext('2d');
+  ctx.clearRect(0,0,800,250);
+  const nodes = [[90,125,'Sender'],[390,45,'Router A'],[390,205,'Router B'],[710,125,'Receiver']];
+  function path(points, colour, dashed) {
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = 5;
+    ctx.setLineDash(dashed ? [7,6] : []);
+    ctx.beginPath();
+    points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  path([[90,125],[390,45],[710,125]], by('broken').checked ? '#ba4451' : lastRoute === 'upper' ? '#147972' : '#b8c9d3', by('broken').checked);
+  path([[90,125],[390,205],[710,125]], lastRoute === 'lower' ? '#147972' : '#b8c9d3', false);
+  nodes.forEach(([x,y,label]) => {
+    ctx.fillStyle = '#183144';
+    ctx.fillRect(x-65,y-20,130,40);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '18px system-ui';
+    ctx.textAlign = 'center';
+    ctx.fillText(label,x,y+6);
+  });
+}
+function renderPackets() {
+  by('received').replaceChildren();
+  received.forEach(packet => {
+    const item = make('span', 'Packet ' + packet.number + ' · ' + packet.data);
+    item.className = 'packet';
+    by('received').append(item);
+  });
+  by('assembled').textContent = packetMessage();
+  by('send').disabled = sent === 3;
+  by('retry').disabled = sent < 3 || received.length === 3;
+  drawNetwork();
+}
+by('send').onclick = () => {
+  if (sent >= 3) return;
+  const packet = packets[order[sent]];
+  lastRoute = by('broken').checked || sent % 2 ? 'lower' : 'upper';
+  sent++;
+  if (packet.number !== 2) received.push(packet);
+  by('packetInfo').textContent = 'Packet ' + packet.number + ' travelled along the ' + lastRoute + ' route towards destination 192.0.2.40. ' + (packet.number === 2 ? 'It was lost in transit. The receiver is missing piece 2. Select Resend missing packet.' : 'It arrived. Its sequence number tells the receiver where its data belongs.');
+  renderPackets();
+};
+by('retry').onclick = () => {
+  if (sent !== 3 || received.length === 3) return;
+  lastRoute = by('broken').checked ? 'lower' : 'upper';
+  received.push(packets[1]);
+  by('packetInfo').textContent = 'The sender retransmits the missing data in our TCP example. All three pieces are now available and can be put in sequence.';
+  renderPackets();
+};
+by('broken').onchange = () => {
+  lastRoute = '';
+  by('packetInfo').textContent = by('broken').checked ? 'Upper route closed. The next transmission can use Router B. Existing received packets stay at the destination.' : 'Both routes are available for the next transmission.';
+  renderPackets();
+};
+function resetPackets() {
+  sent = 0; received = []; lastRoute = ''; by('broken').checked = false;
+  by('packetInfo').textContent = 'Send the three packets. Watch their arrival order, then recover the missing piece.';
+  renderPackets();
+}
+by('packetReset').onclick = resetPackets;
+const questions = [
+  ['Explain the difference between a LAN and a WAN.', 'A LAN covers a small geographical area such as a school site. A WAN covers a large geographical area and can connect LANs at distant sites.'],
+  ['How is the World Wide Web related to the Internet?', 'The Internet is the worldwide collection of interconnected networks. The web is one service using it, made of linked pages and resources accessed through browsers.'],
+  ['Why is DNS needed when you enter concert.example?', 'DNS resolves the domain name to an IP address so the browser can contact the server. People can use memorable names.'],
+  ['What are the roles of a NIC, an IP address and a MAC address?', 'The NIC connects a device to a network. An IP address identifies a network connection and helps route packets. A MAC address identifies a network interface for local delivery.'],
+  ['Explain how the packet activity recovered the complete message.', 'Sequence numbers allowed the received pieces to be put in order. The missing data was retransmitted. An alternative route could be used when a connection was unavailable.']
+];
+let saved = {};
+try {
+  const candidate = JSON.parse(localStorage.getItem('internet-wans-answers-v1'));
+  if (candidate && typeof candidate === 'object' && !Array.isArray(candidate)) saved = candidate;
+} catch {}
+function save() {
+  try {
+    localStorage.setItem('internet-wans-answers-v1', JSON.stringify(saved));
+    by('saveStatus').textContent = 'Written answers saved in this browser.';
+  } catch {
+    by('saveStatus').textContent = 'Browser saving is unavailable. Save a PDF to keep your written answers.';
+  }
+}
+by('student').value = typeof saved.name === 'string' ? saved.name : '';
+by('student').oninput = () => { saved.name = by('student').value; save(); };
+questions.forEach(([prompt, answer],i) => {
+  const wrapper = make('div','');
+  wrapper.className = 'answer';
+  const label = make('label',prompt);
+  const field = make('textarea','');
+  field.value = typeof saved[i] === 'string' ? saved[i] : '';
+  field.oninput = () => { saved[i] = field.value; save(); };
+  label.append(field);
+  const details = make('details','');
+  details.append(make('summary','View model answer'),make('p',answer));
+  wrapper.append(label,details);
+  by('written').append(wrapper);
+});
+function preparePrint() {
+  by('evidence').replaceChildren(make('p',by('student').value));
+  questions.forEach(([prompt],i) => by('evidence').append(make('h3',prompt),make('p',typeof saved[i] === 'string' && saved[i] ? saved[i] : '(No answer yet)')));
+}
+by('print').onclick = () => { preparePrint(); window.print(); };
+window.addEventListener('beforeprint',preparePrint);
+renderJourney(); address(); resetPackets(); show(0);
+</script></body></html>
